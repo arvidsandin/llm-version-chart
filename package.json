@@ -16,7 +16,10 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.13",
+    "chart.js": "^4.6.1",
+    "chartjs-adapter-spacetime": "^1.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "spacetime": "^7.17.1"
   }
 }
