@@ -3,8 +3,12 @@
 
 <script>
   import { Chart, registerables, TimeScale } from "chart.js";
-
   import "chartjs-adapter-spacetime";
+  import chatGptData from "../data/ChatGPT.json";
+  import geminiData from "../data/Gemini.json";
+  import claudeData from "../data/Claude.json";
+  import grokData from "../data/Grok.json";
+  import qwenData from "../data/Qwen.json";
 
   Chart.register(...registerables, TimeScale);
 
@@ -15,78 +19,37 @@
     datasets: [
       {
         label: "ChatGPT",
-        data: [
-          { x: "2018-06-11", y: 1 },
-          { x: "2019-02-14", y: 2 },
-          { x: "2020-05-28", y: 3 },
-          { x: "2022-03-15", y: 3.5 },
-          { x: "2023-03-14", y: 4 },
-          { x: "2025-02-27", y: 4.5 },
-          { x: "2025-04-14", y: 4.1 },
-          { x: "2025-08-07", y: 5 },
-          { x: "2026-07-09", y: 5.6 },
-          { x: "2026-09-03", y: 6 },
-          { x: "2026-09-29", y: 6.1 },
-        ],
+        data: chatGptData,
         fill: false,
         borderColor: "rgb(75, 192, 192)",
         tension: 0.1,
       },
       {
         label: "Claude (Sonnet)",
-        data: [
-          { x: "2023-03-14", y: 1 },
-          { x: "2023-07-11", y: 2 },
-          { x: "2023-08-09", y: 1.2 },
-          { x: "2023-11-21", y: 2.1 },
-          { x: "2024-03-04", y: 3 },
-          { x: "2024-06-20", y: 3.5 },
-          { x: "2024-10-22", y: 3.5 },
-          { x: "2025-02-24", y: 3.7 },
-          { x: "2025-05-22", y: 4 },
-          { x: "2025-09-29", y: 4.5 },
-          { x: "2026-02-17", y: 4.6 },
-          { x: "2026-06-30", y: 5 },
-          { x: "2026-09-28", y: 5.5 },
-        ],
+        data: claudeData,
         fill: false,
         borderColor: "rgb(192, 75, 192)",
         tension: 0.1,
       },
       {
         label: "Qwen",
-        data: [
-          { x: "2023-09-13", y: 1 },
-          { x: "2024-06-07", y: 2 },
-          { x: "2025-01-29", y: 2.5 },
-          { x: "2025-03-28", y: 3 },
-          { x: "2026-02-16", y: 3.5 },
-          { x: "2026-04-02", y: 3.6 },
-          { x: "2026-05-28", y: 3.7 },
-          { x: "2026-08-03", y: 3.8 },
-          { x: "2026-11-16", y: 4 },
-        ],
+        data: qwenData,
         fill: false,
         borderColor: "rgb(192, 192, 75)",
         tension: 0.1,
       },
       {
         label: "Grok",
-        data: [
-          { x: "2023-11", y: 1 },
-          { x: "2024-05", y: 1.5 },
-          { x: "2024-08", y: 2 },
-          { x: "2025-02", y: 3 },
-          { x: "2025-07", y: 4 },
-          { x: "2025-11", y: 4.1 },
-          { x: "2026-02", y: 4.2 },
-          { x: "2026-04", y: 4.3 },
-          { x: "2026-07", y: 4.5 },
-          { x: "2026-08", y: 4.6 },
-          { x: "2026-09", y: 4.7 },
-        ],
+        data: grokData,
         fill: false,
         borderColor: "rgb(192, 75, 75)",
+        tension: 0.1,
+      },
+      {
+        label: "Gemini",
+        data: geminiData,
+        fill: false,
+        borderColor: "rgb(75, 75, 192)",
         tension: 0.1,
       },
     ],
@@ -100,9 +63,6 @@
         title: {
           display: true,
           text: "AI Benchmark results",
-        },
-        tooltip: {
-          // enabled: false,
         },
       },
       time: {
