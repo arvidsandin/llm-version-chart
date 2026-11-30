@@ -1,0 +1,117 @@
+---
+---
+
+<script>
+  const lowerBoundSlider = document.getElementById(
+    "lower-bound",
+  ) as HTMLElement;
+  const upperBoundSlider = document.getElementById(
+    "upper-bound",
+  ) as HTMLElement;
+  function maxLowerBoundXValue() {
+    console.log(
+      lowerBoundSlider.parentElement?.offsetWidth -
+        lowerBoundSlider.offsetWidth,
+      currentUpperBound,
+    );
+    return Math.min(
+      lowerBoundSlider.parentElement?.offsetWidth -
+        lowerBoundSlider.offsetWidth,
+      currentUpperBound,
+    );
+  }
+  const minLowerBoundXValue = 0;
+  const maxUpperBoundXValue =
+    lowerBoundSlider.parentElement?.offsetWidth - lowerBoundSlider.offsetWidth;
+  function minUpperBoundXValue() {
+    return Math.max(0, currentLowerBound);
+  }
+
+  let lastMouseX = 0;
+  let hasPressedLowerBound = false;
+  let hasPressedUpperBound = false;
+  let currentLowerBound = 0;
+  let currentUpperBound = maxUpperBoundXValue;
+  upperBoundSlider.style.setProperty("left", currentUpperBound + "px");
+
+  lowerBoundSlider.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+    hasPressedLowerBound = true;
+  });
+  upperBoundSlider.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+    hasPressedUpperBound = true;
+  });
+
+  document?.addEventListener("mouseup", () => {
+    hasPressedLowerBound = false;
+    hasPressedUpperBound = false;
+  });
+
+  document.addEventListener("mousemove", function (event) {
+    if (hasPressedLowerBound) {
+      const mouseMovement = lastMouseX - event.clientX;
+      const newLowerBoundXValue = currentLowerBound - mouseMovement;
+      currentLowerBound = clamp(
+        minLowerBoundXValue,
+        newLowerBoundXValue,
+        maxLowerBoundXValue(),
+      );
+      lowerBoundSlider.style.setProperty("left", newLowerBoundXValue + "px");
+    }
+
+    if (hasPressedUpperBound) {
+      console.log(currentUpperBound);
+      const mouseMovement = lastMouseX - event.clientX;
+      const newUpperBoundXValue = currentUpperBound - mouseMovement;
+      currentUpperBound = clamp(
+        minUpperBoundXValue(),
+        newUpperBoundXValue,
+        maxUpperBoundXValue,
+      );
+      upperBoundSlider.style.setProperty("left", newUpperBoundXValue + "px");
+    }
+    lastMouseX = event.clientX;
+  });
+
+  function clamp(min: number, x: number, max: number): number {
+    return Math.max(min, Math.min(x, max));
+  }
+</script>
+
+<div id="container">
+  <div id="backgroundline">
+    <div id="lower-bound" class="slider"></div>
+    <div id="upper-bound" class="slider"></div>
+  </div>
+</div>
+
+<style>
+  #container {
+    padding: 5px;
+  }
+
+  #backgroundline {
+    background-color: var(--textSecondary);
+    width: 100%;
+    height: 5px;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .slider {
+    position: relative;
+    top: -10px;
+    height: 25px;
+    width: 25px;
+    background-color: var(--primary);
+    border: 1px var(--textPrimary) solid;
+  }
+
+  #lower-bound {
+    left: 0px;
+  }
+  #upper-bound {
+    right: 0px;
+  }
+</style>
