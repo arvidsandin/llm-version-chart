@@ -1,5 +1,5 @@
 ---
-const { lowerBound, UpperBound } = Astro.props;
+const { lowerBound, upperBound } = Astro.props;
 ---
 
 <script>
@@ -16,9 +16,14 @@ const { lowerBound, UpperBound } = Astro.props;
       currentUpperBound,
     );
   }
-  const minLowerBoundXValue = 0;
-  const maxUpperBoundXValue =
-    lowerBoundSlider.parentElement?.offsetWidth - lowerBoundSlider.offsetWidth;
+  function minLowerBoundXValue() {
+    return 0;
+  }
+  function maxUpperBoundXValue() {
+    return (
+      lowerBoundSlider.parentElement?.offsetWidth - lowerBoundSlider.offsetWidth
+    );
+  }
   function minUpperBoundXValue() {
     return Math.max(0, currentLowerBound);
   }
@@ -27,7 +32,7 @@ const { lowerBound, UpperBound } = Astro.props;
   let hasPressedLowerBound = false;
   let hasPressedUpperBound = false;
   let currentLowerBound = 0;
-  let currentUpperBound = maxUpperBoundXValue;
+  let currentUpperBound = maxUpperBoundXValue();
   upperBoundSlider.style.setProperty("left", currentUpperBound + "px");
 
   lowerBoundSlider.addEventListener("mousedown", (event) => {
@@ -49,7 +54,7 @@ const { lowerBound, UpperBound } = Astro.props;
       const mouseMovement = lastMouseX - event.clientX;
       const newLowerBoundXValue = currentLowerBound - mouseMovement;
       currentLowerBound = clamp(
-        minLowerBoundXValue,
+        minLowerBoundXValue(),
         newLowerBoundXValue,
         maxLowerBoundXValue(),
       );
@@ -62,7 +67,7 @@ const { lowerBound, UpperBound } = Astro.props;
       currentUpperBound = clamp(
         minUpperBoundXValue(),
         newUpperBoundXValue,
-        maxUpperBoundXValue,
+        maxUpperBoundXValue(),
       );
       upperBoundSlider.style.setProperty("left", newUpperBoundXValue + "px");
     }
