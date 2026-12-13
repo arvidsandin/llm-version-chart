@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build --outDir docs"
+    "deploy": "astro build --base llm-version-chart --outDir docs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
