@@ -10,6 +10,15 @@
   import grokData from "../data/Grok.json";
   import qwenData from "../data/Qwen.json";
 
+  const dataSets = [chatGptData, geminiData, claudeData, grokData, qwenData];
+  dataSets.forEach((dataSet) => {
+    const latestValue = {
+      x: "3000-01-01",
+      y: dataSet[dataSet.length - 1].y,
+    };
+    dataSet.push(latestValue);
+  });
+
   Chart.register(...registerables, TimeScale);
 
   const ctx = document.getElementById("chart");
@@ -21,35 +30,35 @@
         label: "ChatGPT",
         data: chatGptData,
         fill: false,
-        borderColor: "rgb(75, 192, 192)",
+        borderColor: "rgb(116, 170, 156)",
         tension: 0.1,
       },
       {
         label: "Claude (Sonnet)",
         data: claudeData,
         fill: false,
-        borderColor: "rgb(192, 75, 192)",
+        borderColor: "rgb(193, 95, 60)",
         tension: 0.1,
       },
       {
         label: "Qwen",
         data: qwenData,
         fill: false,
-        borderColor: "rgb(192, 192, 75)",
+        borderColor: "rgb(9, 45, 255)",
         tension: 0.1,
       },
       {
         label: "Grok",
         data: grokData,
         fill: false,
-        borderColor: "rgb(192, 75, 75)",
+        borderColor: "rgb(10, 10, 10)",
         tension: 0.1,
       },
       {
         label: "Gemini",
         data: geminiData,
         fill: false,
-        borderColor: "rgb(75, 75, 192)",
+        borderColor: "rgb(60, 140, 249)",
         tension: 0.1,
       },
     ],
