@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import Icon from "./Icon.astro";
-
 import notByAIIcon from "../icons/Developed-By-a-Human-Not-By-AI-Badge-white.svg";
 ---
 
@@ -14,15 +13,22 @@ import notByAIIcon from "../icons/Developed-By-a-Human-Not-By-AI-Badge-white.svg
   </p>
   <p>
     The labs producing these models have already announced how many resources
-    they used during training and how impactful they consider the model when
+    they training required and how impactful they consider the model when
     setting the version number of the model. This makes it the perfect
-    comparison for models between different companies. The graph shows the
-    importance of OpenAI's first-mover advantage: It has constantly led the
-    race, always releasing their ChatGPT models with numbers other AI companies
-    can only dream of, with Anthropic's Claude being the steady number two.
+    comparison for models between different companies.
+  </p>
+  <p>
+    The graph shows the importance of OpenAI's first-mover advantage: It has
+    constantly led the race, always releasing their ChatGPT models with numbers
+    other AI companies can only dream of, with Anthropic's Claude aggressively
+    playing catch-up to remain a steady number two.
+  </p>
+  <p>
+    Due to the obvious conflict of interest in this reporting, no AI has been
+    used when creating this website, neither for writing code nor text.
   </p>
 
-  <p class="italic">
+  <p class="italic small">
     This website is made as a joke and should not be taken seriously.
   </p>
   <div class="not-by-ai-icon">
@@ -39,13 +45,20 @@ import notByAIIcon from "../icons/Developed-By-a-Human-Not-By-AI-Badge-white.svg
   p {
     color: var(--textPrimary);
   }
+
   .italic {
     font-style: italic;
   }
+
+  .small {
+    font-size: small;
+  }
+
   img {
     width: 100%;
     height: 100%;
   }
+
   .not-by-ai-icon {
     margin-left: auto;
     width: 131px;

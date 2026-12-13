@@ -4,6 +4,7 @@
     font-weight: revert;
     font-style: revert;
     transition: background var(--defaultTransition);
+    font-family: Inter;
 }
 @supports (-moz-appearance:none) {
     /* This causes a significant delay in webkit browsers between the background and text transitions*/
