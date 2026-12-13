@@ -68,6 +68,8 @@
     type: "line",
     data: data,
     options: {
+      responsive: true,
+      maintainAspectRatio: false,
       plugins: {
         title: {
           display: true,
@@ -103,13 +105,15 @@
   });
 </script>
 
-<div>
+<div class="chart-container">
   <canvas id="chart"></canvas>
 </div>
 
 <style>
-  #chart {
-    /* width: 1080px; */
+  .chart-container {
     position: relative;
+    height: clamp(400px, 50vh, 2000px);
+    width: 100%;
+    min-width: 0;
   }
 </style>
