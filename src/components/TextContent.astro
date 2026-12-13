@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+import Icon from "./Icon.astro";
+
+import notByAIIcon from "../icons/Developed-By-a-Human-Not-By-AI-Badge-white.svg";
+---
+
+<div>
+  <h2>Measuring performance</h2>
+  <p>
+    Since the competition in the LLM-market started, a common issue is how to
+    measure the quality of this non-deterministic technology. I propose a new
+    method for these benchmarks:
+  </p>
+  <p>
+    The labs producing these models have already announced how many resources
+    they used during training and how impactful they consider the model when
+    setting the version number of the model. This makes it the perfect
+    comparison for models between different companies. The graph shows the
+    importance of OpenAI's first-mover advantage: It has constantly led the
+    race, always releasing their ChatGPT models with numbers other AI companies
+    can only dream of, with Anthropic's Claude being the steady number two.
+  </p>
+
+  <p class="italic">
+    This website is made as a joke and should not be taken seriously.
+  </p>
+  <div class="not-by-ai-icon">
+    <Icon
+      icon={notByAIIcon}
+      link="https://notbyai.fyi"
+      height="42px"
+      width="131px"
+    />
+  </div>
+</div>
+
+<style>
+  p {
+    color: var(--textPrimary);
+  }
+  .italic {
+    font-style: italic;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+  }
+  .not-by-ai-icon {
+    margin-left: auto;
+    width: 131px;
+  }
+</style>

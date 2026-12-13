@@ -3,10 +3,14 @@ import Chart from "../components/Chart.astro";
 import LightDarkModeToggler from "../components/LightDarkModeToggler.astro";
 import Slider from "../components/Slider.astro";
 import Layout from "../layouts/Layout.astro";
+import TextContent from "../components/TextContent.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
   <LightDarkModeToggler />
+  <h1>LLM Performance results</h1>
   <Chart />
-  <Slider />
+  <!-- <Slider /> -->
+  <TextContent />
 </Layout>

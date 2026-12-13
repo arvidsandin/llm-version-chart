@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
 ---
 
 <!doctype html>
@@ -13,8 +14,11 @@ import "../styles/global.css";
     <title>AI Benchmarks</title>
   </head>
   <body>
-    <div id="container">
-      <slot />
+    <div id="wrapper">
+      <div id="container">
+        <slot />
+      </div>
+      <Footer />
     </div>
   </body>
 </html>
@@ -27,30 +31,35 @@ import "../styles/global.css";
     height: 100%;
   }
 
+  #wrapper {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+  }
+
   #container {
+    min-width: 0;
     font-family:
       Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial,
       sans-serif;
-    height: 100%;
   }
 
   #container {
     display: flex;
     flex-direction: column;
   }
-  @media screen and (max-height: 368px) {
-  }
 
   @media screen and (max-width: 768px) {
-    h1 {
-      line-height: 1.5;
+    #container {
+      margin-left: clamp(10px, 5%, 500px);
+      margin-right: clamp(10px, 5%, 500px);
     }
   }
 
   @media screen and (min-width: 768px) {
     #container {
-      margin-left: 25%;
-      margin-right: 25%;
+      margin-left: clamp(100px, 25%, 500px);
+      margin-right: clamp(100px, 25%, 500px);
     }
   }
 </style>
