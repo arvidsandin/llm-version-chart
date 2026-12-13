@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-ju4pidww><head><script data-goatcounter="https://arvid-sandin-dev.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><meta name="generator" content="Astro v7.5.1"><title>AI Benchmarks</title><style>#chart[data-astro-cid-lhe67f7b]{position:relative}.icon[data-astro-cid-ccg5yoga]{filter:var(--filter);justify-content:center;align-items:center;display:flex}.icon-clickable[data-astro-cid-ccg5yoga]:hover{filter:invert(.5)}.button[data-astro-cid-pqbesxiq]{color:var(--textSecondary);margin-left:auto;padding:0 1em;display:flex}.menu[data-astro-cid-pqbesxiq]{margin-left:auto;margin-right:1em}.light-dark-mode-icon[data-astro-cid-pqbesxiq]{color:var(--textSecondary);padding:0;font-size:24px}*{box-sizing:border-box;font:inherit;font-weight:revert;font-style:revert;transition:background var(--defaultTransition);font-family:Inter}@supports ((-moz-appearance:none)){*{transition:background var(--defaultTransition), color var(--defaultTransition), filter var(--defaultTransition)}}:root.light-mode{--primary:#014603;--secondary:#013535;--bgPrimary:#f2f2f2;--bgSecondary:#fff;--bgTertiary:#d7d7d7;--bgQuartary:#f9f9f9;--transparantWeak:#0000000a;--transparantMedium:#0000001a;--transparantStrong:#0000004d;--headings:#333;--textPrimary:#000;--textSecondary:#444;--textTertiary:#666;--textLink:#0076a9;--filter:invert(0)}:root.dark-mode{-webkit-font-smoothing:antialiased;--primary:#161;--secondary:#0d4c4c;--bgPrimary:#222;--bgSecondary:#000;--bgTertiary:#282828;--bgQuartary:#111;--transparantWeak:#ffffff14;--transparantMedium:#ffffff1a;--transparantStrong:#ffffff4d;--outlinePrimary:#fff;--headings:#ddd;--textPrimary:#fff;--textSecondary:#d7d7d7;--textTertiary:#aaa;--textLink:#6ab4d3;--filter:invert(1)}body{color:var(--primaryText);background-color:var(--bgPrimary);--defaultTransition:.35s ease-in-out;min-height:100vh;margin:0;font-family:sans-serif;position:relative}a{color:var(--textLink);text-decoration:none}a:hover{text-decoration:underline}a:visited{color:var(--textLink)}button{all:unset;box-sizing:border-box}button:active{transform:scale(.97)}button:focus-visible{outline:revert}button:active{box-shadow:inset 0 0 10px 100px var(--transparantWeak)}button:hover{cursor:pointer}h1{color:var(--headings);text-align:center;margin:25px auto;font-size:2em;font-weight:700;display:table}h1 a{color:inherit;text-decoration:none}h1 a:visited{color:inherit}h1 a:hover{text-decoration:none}h2{color:var(--headings);font-size:1.3em;font-weight:700}h3{color:var(--textPrimary);font-size:1.1em;font-weight:700}h4{color:var(--textPrimary);font-size:1em;font-weight:700}p{color:var(--primaryText)}.scale-image img{max-width:80%;height:100%;margin:0 auto;display:block}.unselectable{-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-khtml-user-select:none}.darkenOnHover:hover{box-shadow:inset 0 0 10px 100px var(--transparantMedium)}.footer[data-astro-cid-jo6i4kqk]{background:#d7d7d7;background-color:var(--bgTertiary);width:100%;height:2em;color:var(--textSecondary);justify-content:flex-start;margin:0;padding:0 30px;line-height:2em;display:flex}.footer-text[data-astro-cid-jo6i4kqk]{margin:0 15px}html,body{width:100%;height:100%;margin:0}#wrapper[data-astro-cid-ju4pidww]{grid-template-rows:1fr auto;min-height:100vh;display:grid}#container[data-astro-cid-ju4pidww]{flex-direction:column;min-width:0;font-family:Inter,Roboto,Helvetica Neue,Arial Nova,Nimbus Sans,Arial,sans-serif;display:flex}@media screen and (width<=768px){#container[data-astro-cid-ju4pidww]{margin-left:clamp(10px,5%,500px);margin-right:clamp(10px,5%,500px)}}@media screen and (width>=768px){#container[data-astro-cid-ju4pidww]{margin-left:clamp(100px,25%,500px);margin-right:clamp(100px,25%,500px)}}p[data-astro-cid-yvyly2hs]{color:var(--textPrimary)}.italic[data-astro-cid-yvyly2hs]{font-style:italic}.small[data-astro-cid-yvyly2hs]{font-size:small}img[data-astro-cid-yvyly2hs]{width:100%;height:100%}.not-by-ai-icon[data-astro-cid-yvyly2hs]{width:131px;margin-left:auto}
+</style></head><body data-astro-cid-ju4pidww><div id="wrapper" data-astro-cid-ju4pidww><div id="container" data-astro-cid-ju4pidww><script>
+  function isSystemSetToDarkMode() {
+    return window?.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  let followSystem = localStorage?.getItem("theme") === "system";
+
+  const localStorageTheme = localStorage?.getItem("theme") ?? "system";
+
+  if (localStorageTheme === "system") {
+    startFollowingSystem();
+  }
+  if (["dark", "light"].includes(localStorageTheme)) {
+    stopFollowingSystem(localStorageTheme === "dark");
+  }
+
+  function enableDarkMode() {
+    document.documentElement.classList.add("dark-mode");
+    document.documentElement.classList.remove("light-mode");
+  }
+  function disableDarkMode() {
+    document.documentElement.classList.add("light-mode");
+    document.documentElement.classList.remove("dark-mode");
+  }
+
+  function startFollowingSystem() {
+    localStorage.setItem("theme", "system");
+    followSystem = true;
+    isSystemSetToDarkMode() ? enableDarkMode() : disableDarkMode();
+  }
+  function stopFollowingSystem(isNewValueDarkMode) {
+    localStorage.setItem("theme", isNewValueDarkMode ? "dark" : "light");
+    followSystem = false;
+    isNewValueDarkMode ? enableDarkMode() : disableDarkMode();
+  }
+  function togglLightDarkMode() {
+    if (followSystem) {
+      stopFollowingSystem(!isSystemSetToDarkMode());
+    } else {
+      startFollowingSystem();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function (event) {
+    // Add event listener when component mounts
+    document
+      .getElementById("light-dark-mode-button")
+      ?.addEventListener("click", () => togglLightDarkMode());
+  });
+
+  // look for changes in the system dark mode
+  window
+    ?.matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (event) => {
+      if (followSystem === true) {
+        event.matches ? enableDarkMode() : disableDarkMode();
+      }
+    });
+</script><div class="menu" data-astro-cid-pqbesxiq><button id="light-dark-mode-button" type="button" class="button unselectable" data-astro-cid-pqbesxiq><div class="icon light-dark-mode-icon" data-astro-cid-pqbesxiq="true" data-astro-cid-ccg5yoga><img src="/_astro/weather-1.NfCd0M7m.svg" style="height:24px;width:24px" alt="Change to light mode" data-astro-cid-ccg5yoga></div><div class="light-dark-mode-icon" data-astro-cid-pqbesxiq>/</div><div class="icon light-dark-mode-icon" data-astro-cid-pqbesxiq="true" data-astro-cid-ccg5yoga><img src="/_astro/weather-114.BsTtFfG1.svg" style="height:18px;width:18px" alt="Change to dark mode" data-astro-cid-ccg5yoga></div></button></div><h1>LLM Performance results</h1><script type="module" src="/_astro/Chart.astro_astro_type_script_index_0_lang.B0SW0-qP.js"></script><div data-astro-cid-lhe67f7b><canvas id="chart" data-astro-cid-lhe67f7b></canvas></div><div data-astro-cid-yvyly2hs><h2 data-astro-cid-yvyly2hs>Measuring performance</h2><p data-astro-cid-yvyly2hs>Since the competition in the LLM-market started, a common issue is how to measure the quality of this non-deterministic technology. I propose a new method for these benchmarks:</p><p data-astro-cid-yvyly2hs>The labs producing these models have already announced how many resources they training required and how impactful they consider the model when setting the version number of the model. This makes it the perfect comparison for models between different companies.</p><p data-astro-cid-yvyly2hs>The graph shows the importance of OpenAI's first-mover advantage: It has constantly led the race, always releasing their ChatGPT models with numbers other AI companies can only dream of, with Anthropic's Claude aggressively playing catch-up to remain a steady number two.</p><p data-astro-cid-yvyly2hs>Due to the obvious conflict of interest in this reporting, no AI has been used when creating this website, neither for writing code nor text.</p><p class="italic small" data-astro-cid-yvyly2hs>This website is made as a joke and should not be taken seriously.</p><div class="not-by-ai-icon" data-astro-cid-yvyly2hs><a href="https://notbyai.fyi" class="icon iconClickable" data-astro-cid-yvyly2hs="true" data-astro-cid-ccg5yoga><img src="/_astro/Developed-By-a-Human-Not-By-AI-Badge-white.Cg-d4Y3g.svg" style="height:42px;width:131px" data-astro-cid-ccg5yoga></a></div></div></div><div class="footer" data-astro-cid-jo6i4kqk><p class="footer-text" data-astro-cid-jo6i4kqk>Made by: <a href="https://github.com/arvidsandin" target="_blank" rel="noopener noreferrer" data-astro-cid-jo6i4kqk>Arvid Sandin</a></p></div></div></body></html>
