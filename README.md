@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+## About The Project
 
-```sh
-npm create astro@latest -- --template basics
-```
+This is the code for my LLM benchmark/version number website which can be found at [arvid.sandin.dev/llm-version-chart](http://arvid.sandin.dev/llm-version-chart/).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Built With
 
-## 🚀 Project Structure
+- [Astro](https://astro.build/)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Getting Started
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+To get a local copy up and running follow these steps.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### Prerequisites
 
-## 🧞 Commands
+- npm
+  ```sh
+  npm install npm@latest -g
+  ```
 
-All commands are run from the root of the project, from a terminal:
+### Installation
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Clone the repo
+   ```sh
+   git clone https://github.com/arvidsandin/llm-version-chart.git
+   ```
+2. Install NPM packages
+   ```sh
+   cd llm-version-chart
+   npm install
+   ```
+3. Start local development server
+   ```sh
+   npm run dev
+   ```
 
-## 👀 Want to learn more?
+## License
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Distributed under the GNU General Public License v3.0 License. See [LICENSE](LICENSE) for more information.
+
+## Acknowledgements
+
+- Icons from [iconmonstr](https://iconmonstr.com)
+
+## Notes
+
+When creating this website, no AI was used whatsoever.
