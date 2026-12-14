@@ -5,12 +5,20 @@
   import { Chart, registerables, TimeScale } from "chart.js";
   import "chartjs-adapter-spacetime";
   import chatGptData from "../data/ChatGPT.json";
-  import geminiData from "../data/Gemini.json";
   import claudeData from "../data/Claude.json";
+  import geminiData from "../data/Gemini.json";
   import grokData from "../data/Grok.json";
+  import mistralData from "../data/Mistral.json";
   import qwenData from "../data/Qwen.json";
 
-  const dataSets = [chatGptData, geminiData, claudeData, grokData, qwenData];
+  const dataSets = [
+    chatGptData,
+    geminiData,
+    claudeData,
+    grokData,
+    qwenData,
+    mistralData,
+  ];
   dataSets.forEach((dataSet) => {
     const latestValue = {
       x: "3000-01-01",
@@ -59,6 +67,13 @@
         data: geminiData,
         fill: false,
         borderColor: "rgb(60, 140, 249)",
+        tension: 0.1,
+      },
+      {
+        label: "Mistral (Large)",
+        data: mistralData,
+        fill: false,
+        borderColor: "rgb(250, 80, 15)",
         tension: 0.1,
       },
     ],
