@@ -67,16 +67,15 @@ import Icon from "./Icon.astro";
   <button id="light-dark-mode-button" type="button" class="button unselectable">
     <Icon
       icon={Sun}
-      class="light-dark-mode-icon"
+      class="light-dark-mode-icon light-mode-icon"
       size="24px"
-      alt="Toggle light/dark mode"
+      alt="Toggle dark mode"
     />
-    <div class="light-dark-mode-icon">/</div>
     <Icon
       icon={Moon}
-      class="light-dark-mode-icon"
-      size="18px"
-      alt="Toggle light/dark mode"
+      class="light-dark-mode-icon dark-mode-icon"
+      size="24px"
+      alt="Toggle dark mode"
     />
   </button>
 </div>
@@ -98,5 +97,15 @@ import Icon from "./Icon.astro";
     color: var(--textSecondary);
     padding: 0;
     font-size: 24px;
+    position: absolute;
+    transition: opacity var(--defaultTransition);
+  }
+
+  :root.light-mode .light-mode-icon {
+    opacity: 0;
+  }
+
+  :root.dark-mode .dark-mode-icon {
+    opacity: 0;
   }
 </style>
